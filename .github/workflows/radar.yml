@@ -2,8 +2,8 @@ name: radar
 
 on:
   schedule:
-    # Every hour, 8:00-20:00 Paris time (winter), Monday to Friday.
-    - cron: "11 7-19 * * 1-5"
+    # Every 30 minutes, 8:00-20:30 Paris time (winter), Monday to Friday.
+    - cron: "11,41 7-19 * * 1-5"
   workflow_dispatch:
 
 permissions:

@@ -16,7 +16,7 @@ sources:
       - https://www.free-work.com/fr/tech-it/jobs?contracts=contractor
       - https://www.free-work.com/fr/tech-it/jobs?contracts=contractor&query=automatisation
       - https://www.free-work.com/fr/tech-it/jobs?contracts=contractor&query=python
-    link_pattern: '^/fr/tech-it/[\w-]+/job-mission/[\w-]+/?$'
+    link_pattern: '^/fr/tech-it/job-mission/[\w-]+/[\w-]+/?$'
 
   - name: Koino
     base_url: https://www.koino.fr

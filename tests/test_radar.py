@@ -28,7 +28,7 @@ CODEUR_HTML = """
 """
 
 FREEWORK_HTML = """
-<div><a href="/fr/tech-it/developpeur-python/job-mission/dev-python-n8n-remote?ref=list">
+<div><a href="https://www.free-work.com/fr/tech-it/job-mission/developpeur-python/dev-python-n8n-remote?ref=list">
 Mission freelance Développeur Python n8n (remote)</a><span>TJM 400 €</span></div>
 <div><a href="/fr/tech-it/jobs?contracts=contractor">page 2</a></div>
 """
@@ -48,7 +48,7 @@ def test_parse_codeur_keeps_only_project_links():
 
 def test_parse_freework_strips_query():
     (mission,) = parse_listing(FREEWORK_HTML, SOURCES["Free-Work"])
-    assert mission.url.endswith("/job-mission/dev-python-n8n-remote")
+    assert mission.url.endswith("/job-mission/developpeur-python/dev-python-n8n-remote")
     assert "TJM 400" in mission.budget
 
 

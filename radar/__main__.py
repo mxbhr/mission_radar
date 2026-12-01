@@ -44,19 +44,23 @@ def main(argv: list[str] | None = None) -> int:
         log.error("every source failed")
         return 2
 
-    fresh = [m for m in missions if args.all or m.key not in seen]
-
-    # First run: index everything silently instead of flooding the chat.
-    if not seen.exists and not args.all:
-        for m in missions:
+    # A source seen for the first time is indexed silently instead of
+    # flooding the chat with its whole backlog.
+    known_sources = {key.split("|", 1)[0] for key in seen.data}
+    new_sources = sorted({m.source for m in missions} - known_sources)
+    if new_sources and not args.all:
+        indexed = [m for m in missions if m.source in new_sources]
+        for m in indexed:
             seen.add(m.key)
-        notifier.send(
-            f"mission_radar actif. {len(missions)} annonces indexées, "
-            "seules les nouvelles seront signalées."
+        ok = notifier.send(
+            f"mission_radar actif sur {', '.join(new_sources)} : "
+            f"{len(indexed)} annonces indexées, seules les nouvelles seront signalées."
         )
-        if not args.dry_run:
-            seen.save()
-        return 0
+        if not ok:
+            log.error("Telegram message not delivered: check the token, the chat id and /start")
+            return 3
+
+    fresh = [m for m in missions if (args.all or m.key not in seen)]
 
     flt = config["filter"]
     keyword_filter = KeywordFilter(flt["include"], flt["exclude"], flt["min_score"])
@@ -78,6 +82,9 @@ def main(argv: list[str] | None = None) -> int:
         if notifier.send(format_mission(m)):
             sent += 1
     log.info("%d new, %d relevant, %d sent", len(fresh), len(relevant), sent)
+    if relevant and sent == 0:
+        log.error("Telegram messages not delivered: check the token, the chat id and /start")
+        return 3
 
     for m in fresh:
         seen.add(m.key)
