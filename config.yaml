@@ -1,0 +1,103 @@
+# mission_radar configuration
+#
+# Each source is a public listing page. The scraper keeps every link whose
+# path matches `link_pattern`, so no fragile CSS selector is needed.
+
+sources:
+  - name: Codeur.com
+    base_url: https://www.codeur.com
+    urls:
+      - https://www.codeur.com/projects
+    link_pattern: '^/projects/\d+-[\w-]+/?$'
+
+  - name: Free-Work
+    base_url: https://www.free-work.com
+    urls:
+      - https://www.free-work.com/fr/tech-it/jobs?contracts=contractor
+      - https://www.free-work.com/fr/tech-it/jobs?contracts=contractor&query=automatisation
+      - https://www.free-work.com/fr/tech-it/jobs?contracts=contractor&query=python
+    link_pattern: '^/fr/tech-it/[\w-]+/job-mission/[\w-]+/?$'
+
+  - name: Koino
+    base_url: https://www.koino.fr
+    urls:
+      - https://www.koino.fr/missions
+    link_pattern: '^/missions/[\w-]+/?$'
+
+filter:
+  # Keyword -> weight. Matching is case- and accent-insensitive, on whole words.
+  include:
+    automatisation: 3
+    automation: 3
+    automatiser: 3
+    n8n: 4
+    make: 1
+    zapier: 2
+    ia: 2
+    ai: 2
+    intelligence artificielle: 3
+    llm: 3
+    chatbot: 3
+    agent ia: 4
+    rag: 2
+    openai: 2
+    chatgpt: 2
+    claude: 2
+    python: 3
+    fastapi: 2
+    django: 1
+    flask: 1
+    api: 2
+    scraping: 3
+    script: 2
+    webhook: 2
+    backend: 1
+    back-end: 1
+    node.js: 1
+    embarque: 4
+    embedded: 4
+    iot: 4
+    arduino: 3
+    esp32: 4
+    raspberry: 3
+    firmware: 3
+    c++: 2
+    linux: 1
+    docker: 1
+  # Any of these words discards the mission.
+  exclude:
+    - wordpress
+    - shopify
+    - woocommerce
+    - prestashop
+    - wix
+    - webflow
+    - graphiste
+    - logo
+    - community manager
+    - redacteur
+    - redaction
+    - seo
+    - cdi
+    - stage
+    - alternance
+  min_score: 3
+
+ai:
+  # Free scoring through GitHub Models (uses the workflow's GITHUB_TOKEN).
+  enabled: true
+  model: openai/gpt-4o-mini
+  max_calls_per_run: 10
+  profile: >-
+    Ingénieur logiciel freelance basé à Strasbourg (Epitech, 5e année).
+    Compétences : automatisation (n8n, Make, Python), intégration d'IA
+    (LLM, chatbots, agents), API REST, back-end, scraping, systèmes
+    embarqués et IoT, C/C++, Linux. Cherche des missions courtes ou
+    moyennes, à distance ou à Strasbourg.
+
+notify:
+  max_per_run: 15
+
+state:
+  path: state/seen.json
+  retention_days: 45
